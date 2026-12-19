@@ -1,5 +1,4 @@
 package com.fireglass.launcher
-import androidx.compose.ui.graphics.drawscope.drawOutline
 
 import android.text.format.DateFormat
 import androidx.compose.animation.core.animateFloatAsState
@@ -96,16 +95,7 @@ fun Modifier.glass(shape: Shape, lift: () -> Float = { 0f }): Modifier =
                     Color.White.copy(alpha = 0.05f + 0.10f * l)
                 )
             )
-        )
-        drawOutline(
-            outline = shape.createOutline(size, layoutDirection, this),
-            brush = Brush.verticalGradient(
-                listOf(
-                    Color.White.copy(alpha = 0.40f + 0.50f * l),
-                    Color.White.copy(alpha = 0.06f + 0.20f * l)
-                )
-            ),
-            style = Stroke(width = 1.dp.toPx() * (1f + l))
+        drawRect(brush = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.40f + 0.50f * l), Color.White.copy(alpha = 0.06f + 0.20f * l))), style = Stroke(width = 1.dp.toPx() * (1f + l)))
         )
     }
 
